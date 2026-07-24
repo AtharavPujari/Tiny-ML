@@ -9,7 +9,7 @@ C, using only the standard library and `libm` for math functions.
 
 ## What the project does
 
-The program generates synthetic 1D sensor-like signals that resemble a simple heart rate / PPG-style waveform.
+The program generates synthetic 1D sensor-like signals that resemble a simple heart-rate / PPG style waveform.
 It creates two versions of the data:
 
 - Baseline data: the original distribution.
@@ -24,8 +24,8 @@ It then runs two training pipelines:
 
 2. Sparse training + quantized latent replay
    - Trains a second model with sparse gradient updates.
-   - Stores old latent activations in a replay buffer using 4-bit-style quantisation.
-   - Replays quantised old representations while learning the evolved data.
+   - Stores old latent activations in a replay buffer using 4-bit-style quantization.
+   - Replays quantized old representations while learning the evolved data.
    - Measures baseline retention and evolved-data performance.
 
 At the end, the program prints a metrics report and a success message if the sparse + replay setup maintains
@@ -52,7 +52,7 @@ Instead, it generates noisy sine-wave sequences with two labels:
 - `0`: one waveform pattern.
 - `1`: a slightly different waveform pattern.
 
-The evolved dataset adds an extra distribution shift, so the model has to adapt to changed conditions.
+The evolved dataset adds extra distribution shift so the model has to adapt to changed conditions.
 
 ### Model structure
 
@@ -67,12 +67,12 @@ model is adapted on-device.
 ### Sparse updates
 
 When sparse mode is enabled, the classifier update only applies to the gradients with the largest magnitudes.
-This simulates a low-update regime in which only a small percentage of parameters are updated at each step.
+This simulates a low-update regime where only a small percentage of parameters are changed each step.
 
-### Quantised latent replay
+### Quantized latent replay
 
 Instead of replaying raw input samples, the program stores latent vectors produced by the feature extractor.
-These latents are quantised into 4-bit-style values in the range `0..15`, along with min/max values needed to
+These latents are quantized into 4-bit-style values in the range `0..15`, along with min/max values needed to
 restore them later.
 
 When replaying, the stored latent values are dequantized back into floats before being passed through the classifier.
@@ -147,18 +147,18 @@ Final Output Metrics Report
 ## Important implementation notes
 
 - The project does not use PyTorch, NumPy, or any other external ML library.
-- The replay buffer stores quantised latent vectors, not the original raw signals.
+- The replay buffer stores quantized latent vectors, not the original raw signals.
 - Only the classifier is updated during training; the feature extractor remains frozen.
 - The dataset is synthetic, so the reported metrics are experiment results, not real-world model performance.
 - The program is intentionally simple and meant for demonstration, testing, and learning.
 
 ## How the 4-bit replay works
 
-The replay buffer uses a simple min-max quantisation scheme:
+The replay buffer uses a simple min-max quantization scheme:
 
-1. Find the minimum and maximum values in a latent vector.
+1. Find the minimum and maximum value in a latent vector.
 2. Scale each latent value into an integer from `0` to `15`.
-3. Store those quantised values together with the min/max range.
+3. Store those quantized values together with the min/max range.
 4. When replaying, convert the values back into floating-point numbers.
 
 This is why the project is described as using "4-bit" replay.
@@ -171,7 +171,7 @@ This code is a simulation, not a benchmark-grade continual learning system.
 - It uses synthetic data.
 - It does not train a full end-to-end deep network.
 - The sparse update rule is a simplified magnitude-based heuristic.
-- The quantisation is approximate and meant to demonstrate the idea of compressed replay.
+- The quantization is approximate and meant to demonstrate the idea of compressed replay.
 
 ## Suggested next steps
 
@@ -185,4 +185,4 @@ If you want to extend the project, useful improvements would be:
 
 ## License
 
-No license has been added yet.
+No license has been added yet. Add one if you plan to share or publish the project.
